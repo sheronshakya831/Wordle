@@ -1,0 +1,245 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f8f1ff;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Main application */
+.app {
+    min-height: 100vh;
+    background: #eed2f5;
+    color: #51415f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Header */
+.header {
+    width: 100%;
+    max-width: 500px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #a77bc4;
+}
+
+.restart-icon {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #a77bc4;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Game container */
+.game-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 10px;
+}
+
+/* Game board */
+.game-board {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 2px;
+}
+
+/* Rows */
+.row {
+    display: flex;
+    gap: 2px;
+}
+
+/* Tiles */
+   
+.tile {
+    width: 58px;
+    height: 58px;
+    border: 2px solid #e4cbea;
+    border-radius: 0;
+    background-color: #fffaff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #aa62e9;
+    box-shadow: 0 3px 6px rgba(167, 123, 196, 0.08);
+    transition: all 0.2s ease;
+}
+
+
+
+/* Correct letter */
+.tile.correct {
+    background-color: #91c9a5;
+    border-color: #91c9a5;
+    color: white;
+}
+
+/* Present letter */
+.tile.present {
+    background-color: #f2cf7a;
+    border-color: #f2cf7a;
+    color: white;
+}
+
+/* Absent letter */
+.tile.absent {
+    background-color: #b8afc2;
+    border-color: #b8afc2;
+    color: white;
+}
+
+/* Messages */
+.message-container {
+    min-height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.message {
+    background-color: #e9d8f5;
+    color: #76528e;
+    padding: 11px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 3px 8px rgba(167, 123, 196, 0.12);
+}
+
+/* Virtual keyboard */
+.keyboard {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+}
+
+/* Keyboard keys */
+.key {
+    height: 55px;
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-radius: 10px;
+    background-color: #c9a9df;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #ad8bc5;
+    transition: all 0.5s ease;
+}
+
+.key:hover {
+    background-color: #b990d2;
+    transform: translateY(-2px);
+}
+
+.key:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* Keyboard feedback colors */
+.key.correct {
+    background-color: #91c9a5;
+    box-shadow: 0 3px 0 #75ad89;
+}
+
+.key.present {
+    background-color: #f2cf7a;
+    box-shadow: 0 3px 0 #d8b65e;
+}
+
+.key.absent {
+    background-color: #aaa1b4;
+    box-shadow: 0 3px 0 #918899;
+}
+
+/* Enter and Backspace */
+.wide-key {
+    flex: 1.5;
+    font-size: 12px;
+}
+
+/* Play Again button */
+.play-again-button {
+    margin-top: 25px;
+    padding: 14px 35px;
+    background: #bc81d6;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+
+
+@media (max-width: 400px) {
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .tile {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        border-radius: 0px;
+    }
+
+    .row {
+        gap: 6px;
+    }
+
+    .game-board {
+        gap: 6px;
+    }
+
+    .key {
+        height: 48px;
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    .play-again-button {
+        padding: 12px 28px;
+        font-size: 14px;
+    }
+}
